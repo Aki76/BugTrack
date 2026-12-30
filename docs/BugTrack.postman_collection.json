@@ -1,0 +1,636 @@
+{
+  "info": {
+    "name": "BugTrack",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:5000/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "user",
+      "value": "noah"
+    },
+    {
+      "key": "project",
+      "value": "PRJ-001"
+    },
+    {
+      "key": "bug",
+      "value": "BUG-001"
+    },
+    {
+      "key": "test",
+      "value": "TC-001"
+    }
+  ],
+  "item": [
+    {
+      "name": "Register user",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/auth/register",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"QA User\",\n  \"email\": \"qa@example.com\",\n  \"password\": \"Testing123\",\n  \"confirmPassword\": \"Testing123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/auth/login",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"alex@demo.test\",\n  \"password\": \"BugTrackDemo\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"token\", pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Logout",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/auth/logout",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Get current user",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/auth/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "View users",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/users",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Update user role",
+      "request": {
+        "method": "PATCH",
+        "url": "{{base}}/users/{{user}}/role",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"Developer\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Activate or deactivate user",
+      "request": {
+        "method": "PATCH",
+        "url": "{{base}}/users/{{user}}/status",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"active\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "Create project",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/projects",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Web QA\",\n  \"description\": \"Release checks\",\n  \"startDate\": \"2026-01-01\",\n  \"endDate\": \"2027-12-31\",\n  \"members\": [\n    \"maya\",\n    \"noah\"\n  ],\n  \"status\": \"Active\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Get accessible projects",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/projects",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Get project details",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/projects/{{project}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Update or archive project",
+      "request": {
+        "method": "PATCH",
+        "url": "{{base}}/projects/{{project}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Web QA\",\n  \"description\": \"Release checks\",\n  \"startDate\": \"2026-01-01\",\n  \"endDate\": \"2027-12-31\",\n  \"members\": [\n    \"maya\",\n    \"noah\"\n  ],\n  \"status\": \"Active\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Add member",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/projects/{{project}}/members",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": \"noah\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Remove member",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base}}/projects/{{project}}/members/{{user}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Report bug",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/bugs",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"project\": \"PRJ-001\",\n  \"title\": \"Broken cart\",\n  \"description\": \"Cart count mismatch\",\n  \"module\": \"Cart\",\n  \"steps\": \"Add item\",\n  \"expected\": \"1\",\n  \"actual\": \"0\",\n  \"severity\": \"High\",\n  \"priority\": \"P2\",\n  \"environment\": \"Chrome\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Get bugs",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/bugs",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Get bug details",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/bugs/{{bug}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Update bug",
+      "request": {
+        "method": "PATCH",
+        "url": "{{base}}/bugs/{{bug}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"project\": \"PRJ-001\",\n  \"title\": \"Broken cart\",\n  \"description\": \"Cart count mismatch\",\n  \"module\": \"Cart\",\n  \"steps\": \"Add item\",\n  \"expected\": \"1\",\n  \"actual\": \"0\",\n  \"severity\": \"High\",\n  \"priority\": \"P2\",\n  \"environment\": \"Chrome\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Delete bug",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base}}/bugs/{{bug}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Change status",
+      "request": {
+        "method": "PATCH",
+        "url": "{{base}}/bugs/{{bug}}/status",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Open\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Assign developer",
+      "request": {
+        "method": "PATCH",
+        "url": "{{base}}/bugs/{{bug}}/assign",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"assigned\": \"noah\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Add comment",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/bugs/{{bug}}/comments",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Ready to verify\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Get comments",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/bugs/{{bug}}/comments",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Get activity history",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/bugs/{{bug}}/history",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Create test case",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/testcases",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"project\": \"PRJ-001\",\n  \"module\": \"Cart\",\n  \"scenario\": \"Count items\",\n  \"steps\": \"Add item\",\n  \"expected\": \"1\"\n}"
+        }
+      }
+    },
+    {
+      "name": "View test cases",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/testcases",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Get test case details",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/testcases/{{test}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Edit test case",
+      "request": {
+        "method": "PATCH",
+        "url": "{{base}}/testcases/{{test}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"project\": \"PRJ-001\",\n  \"module\": \"Cart\",\n  \"scenario\": \"Count items\",\n  \"steps\": \"Add item\",\n  \"expected\": \"1\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Delete test case",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base}}/testcases/{{test}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Record test result",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/testcases/{{test}}/executions",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Pass\",\n  \"actual\": \"Successful\"\n}"
+        }
+      }
+    },
+    {
+      "name": "View execution history",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/testcases/{{test}}/executions",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Dashboard statistics",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/dashboard/stats",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    }
+  ]
+}
