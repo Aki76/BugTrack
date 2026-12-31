@@ -1,5 +1,7 @@
 # BugTrack
 
+**[Live BugTrack demo](https://bugtrack-student-updated.onrender.com/)** (Free hosting may take a minute to wake up. Use sample data only.)
+
 BugTrack lets a software team report defects, assign fixes and record the test results that support closing or reopening a bug. This MERN project uses one npm setup for the React client and Express server.
 
 **[Start with the code walkthrough](docs/WALKTHROUGH.md)** · [Practice for a viva or interview](docs/INTERVIEW.md) · [Try three changes](docs/EXERCISES.md)
